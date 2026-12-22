@@ -16,37 +16,22 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; class
   </motion.div>
 );
 
-/** Titular animado letra por letra: entra girando y después lo recorre una ola de luz. Las palabras de `glow` llevan el degradado de marca. */
-export const Words: React.FC<{ text: string; glow?: string[] }> = ({ text, glow = [] }) => {
-  let n = 0; // posición de la letra en toda la frase, para encadenar la ola
-  return (
-    <>
-      <motion.span initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ staggerChildren: 0.028 }}>
-        {text.split(' ').map((word, i) => (
-          <React.Fragment key={i}>
-            <span className="inline-block whitespace-nowrap [perspective:600px]">
-              {Array.from(word).map((char, j) => {
-                const index = n++;
-                return (
-                  <motion.span
-                    key={j}
-                    className="inline-block"
-                    variants={{ hidden: { opacity: 0, y: '0.6em', rotateX: -90, filter: 'blur(8px)' }, show: { opacity: 1, y: '0em', rotateX: 0, filter: 'blur(0px)' } }}
-                    transition={{ duration: 0.8, ease: EASE }}
-                  >
-                    <span className="letter-hover">
-                      <span className={`letter ${glow.includes(word) ? 'text-glow' : ''}`} style={{ '--i': index } as React.CSSProperties}>{char}</span>
-                    </span>
-                  </motion.span>
-                );
-              })}
-            </span>{' '}
-          </React.Fragment>
-        ))}
-      </motion.span>
-    </>
-  );
-};
+/** Titular que sube palabra por palabra. Las palabras de `glow` llevan el degradado de marca en movimiento. */
+export const Words: React.FC<{ text: string; glow?: string[] }> = ({ text, glow = [] }) => (
+  <motion.span initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ staggerChildren: 0.09 }}>
+    {text.split(' ').map((word, i) => (
+      <React.Fragment key={i}>
+        <motion.span
+          className="inline-block whitespace-nowrap"
+          variants={{ hidden: { opacity: 0, y: '0.5em' }, show: { opacity: 1, y: '0em' } }}
+          transition={{ duration: 0.9, ease: EASE }}
+        >
+          <span className={`word ${glow.includes(word) ? 'text-glow' : ''}`}>{word}</span>
+        </motion.span>{' '}
+      </React.Fragment>
+    ))}
+  </motion.span>
+);
 
 export const ScrollProgress: React.FC = () => {
   const { scrollYProgress } = useScroll();
