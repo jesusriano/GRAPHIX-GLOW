@@ -6,8 +6,8 @@ import { Signature } from './Signature';
 
 const Brand: React.FC = () => (
   <a href="/" aria-label="Graphix Glow, inicio" className="flex items-center gap-3">
-    <img src="/brand/monograma.webp" alt="" className="brand-mark h-10 w-auto" />
-    <img src="/brand/logotipo.webp" alt="Graphix Glow" className="h-6 w-auto" />
+    <img src="/brand/monograma-sm.webp" alt="" width={148} height={128} className="brand-mark h-10 w-auto" />
+    <img src="/brand/logotipo.webp" alt="Graphix Glow" width={480} height={72} className="h-6 w-auto" />
   </a>
 );
 
@@ -59,7 +59,7 @@ export const Footer: React.FC = () => (
       {/* Cierre: la frase de la marca y el acceso directo a contacto */}
       <div className="flex flex-col items-start justify-between gap-10 border-b border-white/10 py-16 md:flex-row md:items-center md:py-20">
         <div>
-          <img src="/brand/monograma.webp" alt="" className="footer-mark mb-7 h-16 w-auto" />
+          <img src="/brand/monograma-sm.webp" alt="" width={148} height={128} loading="lazy" className="footer-mark mb-7 h-16 w-auto" />
           <p className="text-[30px] leading-[1.15] tracking-[-0.035em] md:text-[46px]">
             Diseño que conecta.<br /><span className="text-glow">Tecnología que transforma.</span>
           </p>
