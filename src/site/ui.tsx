@@ -40,7 +40,7 @@ const initials = (name: string) => name.replace(/^(Arreglos|XV) /, '').split(/[\
 
 /** Placa con el logo del cliente; sin archivo de logo se muestra el nombre compuesto. */
 export const LogoPlate: React.FC<{ client: Client; className?: string }> = ({ client, className = '' }) => (
-  <div data-move={CLIENTS.indexOf(client) % 7} style={{ '--i': CLIENTS.indexOf(client) } as React.CSSProperties} className={`plate flex items-center justify-center overflow-hidden ${client.logo ? (client.dark ? 'bg-black' : 'bg-white') : 'monogram'} ${className}`}>
+  <div data-move={CLIENTS.indexOf(client) % 7} style={{ '--i': CLIENTS.indexOf(client) } as React.CSSProperties} className={`plate flex items-center justify-center overflow-hidden ${client.logo ? (client.dark ? 'plate-night' : 'plate-ice') : 'monogram'} ${className}`}>
     {client.logo ? (
       <img src={client.logo} alt={`Logo de ${client.name}`} loading="lazy" className="plate-logo h-full w-full object-contain p-[12%] transition-[scale] duration-700 group-hover:scale-110" />
     ) : (
