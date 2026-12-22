@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal, Words } from '../components/effects';
-import type { Client } from './data';
+import { CLIENTS, type Client } from './data';
 
 export const button =
   'btn inline-block rounded-[24px] bg-electric px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.025em] text-white cursor-pointer';
@@ -40,11 +40,11 @@ const initials = (name: string) => name.replace(/^(Arreglos|XV) /, '').split(/[\
 
 /** Placa con el logo del cliente; sin archivo de logo se muestra el nombre compuesto. */
 export const LogoPlate: React.FC<{ client: Client; className?: string }> = ({ client, className = '' }) => (
-  <div className={`flex items-center justify-center overflow-hidden ${client.logo ? (client.dark ? 'bg-black' : 'bg-white') : 'monogram'} ${className}`}>
+  <div data-move={CLIENTS.indexOf(client) % 7} style={{ '--i': CLIENTS.indexOf(client) } as React.CSSProperties} className={`plate flex items-center justify-center overflow-hidden ${client.logo ? (client.dark ? 'bg-black' : 'bg-white') : 'monogram'} ${className}`}>
     {client.logo ? (
-      <img src={client.logo} alt={`Logo de ${client.name}`} loading="lazy" className="h-full w-full object-contain p-[12%] transition-transform duration-700 group-hover:scale-110" />
+      <img src={client.logo} alt={`Logo de ${client.name}`} loading="lazy" className="plate-logo h-full w-full object-contain p-[12%] transition-[scale] duration-700 group-hover:scale-110" />
     ) : (
-      <div className="text-center">
+      <div className="plate-logo text-center">
         <span className="text-glow block text-[52px] font-semibold leading-none tracking-tight">{initials(client.name)}</span>
         <span className="mt-3 block px-4 text-xs uppercase tracking-[0.2em] text-silver">{client.name}</span>
       </div>
