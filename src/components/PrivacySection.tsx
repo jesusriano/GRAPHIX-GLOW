@@ -4,7 +4,7 @@ import { Lock } from 'lucide-react';
 
 export const PrivacySection: React.FC = () => {
   return (
-    <section className="py-24 relative overflow-hidden bg-[#030712] min-h-screen">
+    <section className="py-24 relative overflow-hidden bg-ink min-h-screen">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[500px] bg-gradient-to-b from-cyan-500/10 via-transparent to-transparent opacity-50 blur-3xl pointer-events-none" />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
