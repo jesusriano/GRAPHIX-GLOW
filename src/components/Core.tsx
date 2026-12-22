@@ -280,6 +280,44 @@ export const Core: React.FC = () => {
       });
     };
 
+    // El monograma cobra vida: flota, se mece, cada tanto da una vuelta y lo cruza un reflejo.
+    const shineLayer = document.createElement('canvas');
+    const sl = shineLayer.getContext('2d')!;
+    const drawLogo = (s: number, breathe: number) => {
+      const w = 226 * breathe;
+      const h = (logo.naturalHeight / logo.naturalWidth) * w;
+      if (shineLayer.width !== logo.naturalWidth) {
+        shineLayer.width = logo.naturalWidth;
+        shineLayer.height = logo.naturalHeight;
+      }
+      const lw = shineLayer.width, lh = shineLayer.height;
+      sl.globalCompositeOperation = 'source-over';
+      sl.clearRect(0, 0, lw, lh);
+      sl.drawImage(logo, 0, 0);
+      if (!still) {
+        const x = (((s % 2.8) / 2.8) * 2.6 - 0.8) * lw;
+        const g = sl.createLinearGradient(x, 0, x + lw * 0.45, lh * 0.25);
+        g.addColorStop(0, 'rgba(255,255,255,0)');
+        g.addColorStop(0.5, 'rgba(255,255,255,0.9)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        sl.globalCompositeOperation = 'source-atop';
+        sl.fillStyle = g;
+        sl.fillRect(0, 0, lw, lh);
+      }
+      // Vuelta completa de 1,4 s cada 7 s; el resto del tiempo se mece.
+      const phase = s % 7;
+      const spin = !still && phase > 5.6 ? (1 - Math.cos(((phase - 5.6) / 1.4) * Math.PI)) * Math.PI : 0;
+      const move = still ? 0 : 1;
+      ctx.save();
+      ctx.translate(HALF + tiltY * 14, HALF + tiltX * 14 + Math.sin(s * 1.5) * 11 * move);
+      ctx.rotate(Math.sin(s * 0.9) * 0.07 * move);
+      ctx.scale(Math.cos(spin + Math.sin(s * 1.1) * 0.35 * move), 1);
+      ctx.shadowColor = '#22E6FF';
+      ctx.shadowBlur = 24 + Math.sin(s * 2.4) * 14 * move;
+      ctx.drawImage(shineLayer, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    };
+
     const draw = (now: number) => {
       if (!start) start = now;
       const s = still ? 4 : (now - start) / 1000;
@@ -339,14 +377,7 @@ export const Core: React.FC = () => {
         }
       });
 
-      if (logo.complete && logo.naturalWidth) {
-        const w = 226 * breathe;
-        const h = (logo.naturalHeight / logo.naturalWidth) * w;
-        ctx.shadowColor = '#22E6FF';
-        ctx.shadowBlur = 24;
-        ctx.drawImage(logo, HALF - w / 2 + tiltY * 14, HALF - h / 2 + tiltX * 14, w, h);
-        ctx.shadowBlur = 0;
-      }
+      if (logo.complete && logo.naturalWidth) drawLogo(s, breathe);
 
       sphere(s, true);
       swarm(s, true);

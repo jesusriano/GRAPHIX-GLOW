@@ -186,7 +186,7 @@ const ContactForm: React.FC = () => {
         </a>
       </div>
       <p className="text-xs text-mute">
-        Al escribirnos aceptas nuestro <a href="#/privacidad" className="text-cyan underline">aviso de privacidad</a>.
+        Al escribirnos aceptas nuestro <a href="/privacidad" className="text-cyan underline">aviso de privacidad</a>.
       </p>
     </form>
   );

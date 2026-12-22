@@ -27,7 +27,7 @@ export const PageHero: React.FC<{ label: string; title: string; glow?: string[];
     <div className="mx-auto max-w-[1280px] px-6">
       <Reveal>
         <p className="mb-6 text-xs uppercase tracking-[0.2em] text-mute">
-          <a href="#/" className="hover:text-white">Inicio</a> <span className="mx-2 text-cyan">/</span> {label}
+          <a href="/" className="hover:text-white">Inicio</a> <span className="mx-2 text-cyan">/</span> {label}
         </p>
       </Reveal>
       <h1 className="max-w-[900px] text-[44px] md:text-[76px] leading-[1.05] tracking-[-0.04em]"><Words text={title} glow={glow} /></h1>
@@ -86,7 +86,7 @@ export const CallToAction: React.FC = () => (
       <div className="cta rounded-[24px] px-8 py-14 text-center md:py-20">
         <h2 className="text-[32px] md:text-[52px] leading-tight tracking-[-0.035em]">¿Conversamos sobre tu proyecto?</h2>
         <p className="mx-auto mt-4 max-w-[520px] font-extralight text-silver">Cuéntanos qué quieres mejorar y diseñamos el siguiente paso.</p>
-        <a href="#/contacto" className={`${button} mt-9`}>Solicitar diagnóstico</a>
+        <a href="/contacto" className={`${button} mt-9`}>Solicitar diagnóstico</a>
       </div>
     </Reveal>
   </Section>

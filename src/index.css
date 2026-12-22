@@ -127,6 +127,10 @@ html {
 }
 @keyframes plate-shine { 0% { translate: -110% 0; } 35%, 100% { translate: 110% 0; } }
 
+/* Monograma de la cabecera: flota y cada tanto gira */
+.brand-mark { animation: logo-up 3.6s ease-in-out infinite, logo-coin 7s cubic-bezier(0.6, 0, 0.3, 1) infinite, brand-glow 2.8s ease-in-out infinite; }
+@keyframes brand-glow { 50% { filter: drop-shadow(0 0 9px #22E6FF); } }
+
 /* Pie de página */
 .footer { background: radial-gradient(70% 55% at 50% 100%, rgba(18, 107, 255, 0.22), transparent 70%), rgba(3, 7, 17, 0.92); }
 .footer-mark { filter: drop-shadow(0 0 18px rgba(34, 230, 255, 0.55)); }

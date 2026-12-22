@@ -19,8 +19,8 @@ export const Home: React.FC = () => (
           </p>
         </Reveal>
         <Reveal delay={0.8} className="mt-10 flex flex-wrap items-center gap-8">
-          <a href="#/contacto" className={button}>Solicitar diagnóstico</a>
-          <a href="#/proyectos" className="link-line text-mute hover:text-white">Ver proyectos</a>
+          <a href="/contacto" className={button}>Solicitar diagnóstico</a>
+          <a href="/proyectos" className="link-line text-mute hover:text-white">Ver proyectos</a>
         </Reveal>
       </div>
       <Core />
@@ -46,12 +46,12 @@ export const Home: React.FC = () => (
           <Label>Servicios</Label>
           <Title glow={['Soluciones,']}>Soluciones, no herramientas sueltas.</Title>
         </div>
-        <a href="#/servicios" className="link-line text-mute hover:text-white">Ver todos los servicios</a>
+        <a href="/servicios" className="link-line text-mute hover:text-white">Ver todos los servicios</a>
       </div>
       <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map(({ title, text, icon: Icon }, i) => (
           <Reveal key={title} delay={(i % 3) * 0.12} className="h-full">
-            <a href="#/servicios" className="card group flex h-full flex-col rounded-[24px] p-8">
+            <a href="/servicios" className="card group flex h-full flex-col rounded-[24px] p-8">
               <Icon className="h-9 w-9 text-cyan transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110" strokeWidth={1.25} />
               <h3 className="mt-8 text-2xl tracking-[-0.02em]">{title}</h3>
               <p className="mt-3 flex-1 font-extralight text-silver">{text}</p>
@@ -60,7 +60,7 @@ export const Home: React.FC = () => (
           </Reveal>
         ))}
         <Reveal delay={0.24} className="h-full">
-          <a href="#/contacto" className="cta flex h-full flex-col justify-center rounded-[24px] p-8">
+          <a href="/contacto" className="cta flex h-full flex-col justify-center rounded-[24px] p-8">
             <p className="text-2xl tracking-[-0.02em]">¿No sabes por dónde empezar?</p>
             <p className="mt-3 font-extralight text-silver">Pide un diagnóstico digital y te orientamos.</p>
           </a>

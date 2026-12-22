@@ -1,0 +1,13 @@
+# Graphix Glow
+
+> Agencia de transformación digital en México y Latinoamérica: identidad y diseño, marketing, desarrollo web, inteligencia artificial, automatización, consultoría y capacitación.
+
+## Páginas
+
+- [Inicio](https://graphixglow.com/)
+- [Servicios](https://graphixglow.com/servicios)
+- [Proyectos y clientes](https://graphixglow.com/proyectos)
+- [Proceso de trabajo](https://graphixglow.com/proceso)
+- [Nosotros](https://graphixglow.com/nosotros)
+- [Contacto](https://graphixglow.com/contacto)
+- [Aviso de privacidad](https://graphixglow.com/privacidad)

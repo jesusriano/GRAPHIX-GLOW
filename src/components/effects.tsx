@@ -21,8 +21,7 @@ export const Words: React.FC<{ text: string; glow?: string[] }> = ({ text, glow 
   let n = 0; // posición de la letra en toda la frase, para encadenar la ola
   return (
     <>
-      <span className="sr-only">{text}</span>
-      <motion.span aria-hidden initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ staggerChildren: 0.028 }}>
+      <motion.span initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ staggerChildren: 0.028 }}>
         {text.split(' ').map((word, i) => (
           <React.Fragment key={i}>
             <span className="inline-block whitespace-nowrap [perspective:600px]">
