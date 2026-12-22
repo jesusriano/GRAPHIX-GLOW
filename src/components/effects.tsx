@@ -48,7 +48,8 @@ export const Backdrop: React.FC = () => {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // En celular el fondo de puntos queda quieto: se ve igual de elegante y no gasta batería.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches;
     let w = 0, h = 0, frame = 0;
     let dots: { x: number; y: number; vx: number; vy: number; z: number }[] = [];
 
@@ -59,7 +60,7 @@ export const Backdrop: React.FC = () => {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(110, Math.round((w * h) / 13000));
+      const count = Math.min(w < 768 ? 40 : 110, Math.round((w * h) / 13000));
       dots = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,

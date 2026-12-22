@@ -190,6 +190,12 @@ html {
 }
 .word:hover { transform: translateY(-0.08em); }
 
+/* En celular se quitan los efectos que más pesan y casi no se notan. */
+@media (max-width: 767px) {
+  .aurora { animation: none; }
+  .card { backdrop-filter: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; }
 }

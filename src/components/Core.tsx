@@ -53,7 +53,11 @@ export const Core: React.FC = () => {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // En celular se dibuja mucho menos, a 30 cuadros por segundo y con etiquetas más grandes.
+    const lite = window.matchMedia('(max-width: 767px)').matches;
+    const step = lite ? 3 : 1; // uno de cada `step` puntos y partículas
+    const segments = lite ? 48 : 120;
+    const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2);
     canvas.width = canvas.height = SIZE * dpr;
     ctx.scale(dpr, dpr);
 
@@ -80,6 +84,7 @@ export const Core: React.FC = () => {
     st.fill();
 
     let frame = 0;
+    let last = 0;
     let start = 0;
     let visible = true;
     const mouse = { x: 0, y: 0 };
@@ -120,7 +125,8 @@ export const Core: React.FC = () => {
     };
 
     const sphere = (s: number, front: boolean) => {
-      for (const p of POINTS) {
+      for (let n = 0; n < POINTS.length; n += step) {
+        const p = POINTS[n];
         const a = s * 0.16;
         const q = project([
           (p.x * Math.cos(a) + p.z * Math.sin(a)) * SPHERE,
@@ -144,13 +150,13 @@ export const Core: React.FC = () => {
     const orbits = (s: number, front: boolean) => {
       ORBITS.forEach((orbit, index) => {
         ctx.lineWidth = front ? 1.4 : 1;
-        for (let i = 0; i < 120; i++) {
-          const from = project(onOrbit(index, (i / 120) * Math.PI * 2));
-          const to = project(onOrbit(index, ((i + 1) / 120) * Math.PI * 2));
+        for (let i = 0; i < segments; i++) {
+          const from = project(onOrbit(index, (i / segments) * Math.PI * 2));
+          const to = project(onOrbit(index, ((i + 1) / segments) * Math.PI * 2));
           if (from.z < 0 !== front) continue;
           // La estela se enciende detrás de un cometa que recorre cada órbita.
           const head = s * orbit.speed * 4;
-          const gap = (((head - (i / 120) * Math.PI * 2) * Math.sign(orbit.speed)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const gap = (((head - (i / segments) * Math.PI * 2) * Math.sign(orbit.speed)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
           const tail = Math.max(0, 1 - gap / 1.6);
           ctx.strokeStyle = tail > 0.02 ? `rgba(34,230,255,${0.2 + tail * 0.8})` : `rgba(217,226,239,${front ? 0.22 : 0.09})`;
           ctx.beginPath();
@@ -163,7 +169,8 @@ export const Core: React.FC = () => {
 
     const swarm = (s: number, front: boolean) => {
       ctx.globalCompositeOperation = 'lighter';
-      for (const p of SWARM) {
+      for (let n = 0; n < SWARM.length; n += step) {
+        const p = SWARM[n];
         const t = (p.life + s * p.speed) % 1; // 0 = borde, 1 = núcleo
         const r = 292 - t * 150;
         const a = p.a + s * 0.25 + t * 2.6;
@@ -262,21 +269,22 @@ export const Core: React.FC = () => {
         ctx.arc(q.x, q.y, 4.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.font = '600 19px Inter, sans-serif';
+        ctx.font = `600 ${lite ? 26 : 19}px Inter, sans-serif`;
         const w = ctx.measureText(label).width + 28;
+        const tall = lite ? 44 : 34;
         const x = Math.min(SIZE - w - 2, Math.max(2, q.x - w / 2));
-        const y = q.y + (q.y > HALF ? 13 : -47);
+        const y = q.y + (q.y > HALF ? 13 : -13 - tall);
         ctx.fillStyle = 'rgba(7,17,31,0.9)';
         ctx.strokeStyle = 'rgba(34,230,255,0.45)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(x, y, w, 34, 17);
+        ctx.roundRect(x, y, w, tall, tall / 2);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#F3F7FC';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(label, x + w / 2, y + 18);
+        ctx.fillText(label, x + w / 2, y + tall / 2 + 1);
       });
     };
 
@@ -313,7 +321,7 @@ export const Core: React.FC = () => {
       ctx.rotate(Math.sin(s * 0.9) * 0.07 * move);
       ctx.scale(Math.cos(spin + Math.sin(s * 1.1) * 0.35 * move), 1);
       ctx.shadowColor = '#22E6FF';
-      ctx.shadowBlur = 24 + Math.sin(s * 2.4) * 14 * move;
+      ctx.shadowBlur = lite ? 0 : 24 + Math.sin(s * 2.4) * 14 * move;
       ctx.drawImage(shineLayer, -w / 2, -h / 2, w, h);
       ctx.restore();
     };
@@ -345,7 +353,7 @@ export const Core: React.FC = () => {
         ctx.stroke();
       }
 
-      rays(s);
+      if (!lite) rays(s);
       sphere(s, false);
       swarm(s, false);
       orbits(s, false);
@@ -357,7 +365,7 @@ export const Core: React.FC = () => {
       glass.addColorStop(0.92, 'rgba(10,45,120,0.9)');
       glass.addColorStop(1, 'rgba(34,230,255,0.85)');
       ctx.shadowColor = '#126BFF';
-      ctx.shadowBlur = 60;
+      ctx.shadowBlur = lite ? 0 : 60;
       ctx.fillStyle = glass;
       ctx.beginPath();
       ctx.arc(HALF, HALF, CORE * breathe, 0, Math.PI * 2);
@@ -388,7 +396,10 @@ export const Core: React.FC = () => {
     };
 
     const loop = (t: number) => {
-      if (visible) draw(t);
+      if (visible && (!lite || t - last >= 31)) {
+        last = t;
+        draw(t);
+      }
       frame = requestAnimationFrame(loop);
     };
 
